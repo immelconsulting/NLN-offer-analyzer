@@ -1,0 +1,64 @@
+{
+  "confidence": "high",
+  "market_range": {
+    "base": {
+      "low": 95000,
+      "target": 108000,
+      "stretch": 120000
+    },
+    "total_comp": {
+      "low": 160000,
+      "target": 195000,
+      "stretch": 235000
+    }
+  },
+  "range_rationale": "Glassdoor shows an average HubSpot Account Executive base of $102,104 in Boston across 388 reported salaries, with mid-market AE bases landing between $103K and $107K in recent Boston submissions. RepVue's 595 AE ratings put the HubSpot AE median base at $85K and OTE at $180K, rising to a $90K base and $195K OTE at the mid-market level. With 6-9 years of experience, you belong in the mid-market or corporate band, not SMB, so the range is anchored to that tier and adjusted upward from the company-wide AE average. The recruiter's stated range of $90K-$110K sits at and below the mid-market market midpoint: the top of their band ($110K) is roughly at target, and the bottom ($90K) is below what the data supports for your experience level.",
+  "offer_benchmark_note": "At or above $108K base, that is a strong starting point for this segment of the market, and you still ask for time before responding. Between $95K and $108K, there is real room to negotiate once the offer is in writing. Below $95K, the offer has a meaningful gap from what the market supports for your experience level, and that is worth addressing directly in your counter.",
+  "biggest_risk": "The recruiter has already shared a range, and the biggest risk is that you treat $110K as the ceiling because it was their number. It is not the ceiling. It is their opening band, and the market data puts a well-supported target above it. On the call, the temptation will be to react positively to a number within their range before you have had time to think. Whatever you hear, your only job is to say thank you, ask questions, and ask for time.",
+  "leverage_read": "You do not have other active processes right now, so your leverage is not competitive. What you do have is real: HubSpot has invested a full interview cycle in you, which means they have already decided you are the person they want. The market data also gives you a concrete, non-adversarial basis for your counter once the offer is in writing. Do not reference other opportunities on this call, because you do not have any to reference honestly.",
+  "call_status_note": "The recruiter has already shared their range ($90K-$110K), so you are not going in blind. The market data puts the well-supported midpoint for your level at or above the top of their band. That means you should not anchor yourself to $110K as the goal. When the offer lands, your response on the call is the same regardless of the number: appreciation, questions about how they arrived at it, and a request for a few days and the offer in writing. The counter comes later.",
+  "three_strategies": [
+    {
+      "id": "cautious",
+      "style": "Keep it short and create time",
+      "when_to_use": "You are feeling anxious, the relationship with the recruiter feels fragile, or you just want to get off the call without saying anything you will regret.",
+      "summary": "Thank them warmly, confirm the key details of the offer (base, variable structure, start date), ask for the offer in writing, and schedule a follow-up call. Minimal questions, maximum calm."
+    },
+    {
+      "id": "balanced",
+      "style": "Learn how they got there, then create time",
+      "when_to_use": "You want more context before you counter, and you feel comfortable having a brief conversation with the recruiter.",
+      "summary": "After thanking them, ask a few genuine questions: what feedback came out of the interview process, how they structured the base-to-variable split, and where this offer falls within HubSpot's band for your level. Then ask for a few days to review it with your family and request the written offer with a follow-up call scheduled."
+    },
+    {
+      "id": "aggressive",
+      "style": "Learn the number, name the market, then create time",
+      "when_to_use": "You are confident in the conversation, you have done the market research, and you want to plant a seed before you formally counter.",
+      "summary": "Do everything in the balanced approach, then add one honest, low-pressure signal: mention that you have done some research on the market for this role and level in Boston, and that you want to take a couple of days to make sure the full picture makes sense before responding. This tells the recruiter there may be a gap to close, without committing to a number on the spot."
+    }
+  ],
+  "recommended_strategy": "balanced",
+  "sources": [
+    {
+      "name": "Glassdoor - HubSpot Account Executive Salaries in Boston",
+      "url": "https://www.glassdoor.com/Salary/HubSpot-Account-Executive-Boston-Salaries-EJI_IE227605.0,7_KO8,25_IL.26,32_IM109.htm",
+      "note": "Reported an average HubSpot Account Executive base salary of $102,104 in Boston, based on 388 anonymously submitted salaries."
+    },
+    {
+      "name": "Glassdoor - HubSpot Account Executive Mid-Market Salaries",
+      "url": "https://www.glassdoor.com/Salary/HubSpot-Account-Executive-Mid-Market-Salaries-E227605_DAO.htm?filter.jobTitleExact=Account+Executive+Mid-Market",
+      "note": "Recent Boston mid-market AE submissions showed base salaries of $103K-$107K with variable of $132K-$134K, supporting the mid-market tier range."
+    },
+    {
+      "name": "RepVue - HubSpot Account Executive Salary",
+      "url": "https://www.repvue.com/companies/Hubspot/salaries/account-executive",
+      "note": "Reported a median HubSpot AE base of $85K and OTE of $180K across 595 ratings, with mid-market AE base at $90K and OTE at $195K."
+    },
+    {
+      "name": "RepVue - HubSpot Sales Salaries Overview",
+      "url": "https://www.repvue.com/companies/Hubspot/salaries",
+      "note": "Showed HubSpot base compensation ranks in the 40th percentile among software companies, confirming the company tends toward competitive but not top-of-market base pay."
+    }
+  ],
+  "submissionId": "sub_1793847263349_eitmjp"
+}

@@ -1,0 +1,62 @@
+{
+  "confidence": "high",
+  "market_range": {
+    "base": {
+      "low": 155000,
+      "target": 185000,
+      "stretch": 215000
+    },
+    "total_comp": {
+      "low": 175000,
+      "target": 210000,
+      "stretch": 260000
+    }
+  },
+  "range_rationale": "Glassdoor's base average for Marketing Director in Chicago sits at $148,022 (25th–75th percentile: $113K–$196K across 919 salaries), BuiltIn reports a base of $141,522 with total comp averaging $165,268, and Salary.com puts the Chicago average at $201,351 with a band of $171K–$229K. With 10–15 years of experience, you sit at the senior end of the director band, well above the median, so the range is anchored at $155K as a floor and scaled to $185K as a realistic target, with $215K achievable at the top of the band for a strong candidate.",
+  "biggest_risk": "You already deflected the salary question once, which was the right instinct. The risk now is that when it comes back around, you feel pressure to give a low number to \"make up\" for dodging, or you frame the range from the bottom up. Lead with your target, not your floor.",
+  "call_status_note": "Dodging was exactly right. Giving a number early is the fastest way to cap your offer before the interviews even begin.\n\nWhen the question comes back, and it will, you want a confident, practiced answer ready. That is what the strategies below are for.\n\nDecide your target number now, before the next call. Improvising in the moment almost always means going low.",
+  "three_strategies": [
+    {
+      "id": "cautious",
+      "style": "Deflect and redirect",
+      "when_to_use": "You are early in the process, have no strong read on the company's budget, or simply want to protect your position as long as possible.",
+      "summary": "Say something like: 'I'd love to understand what the team has budgeted for this role before I anchor us to a number. What does the range look like?' Warm and collaborative, it moves the conversation forward without giving anything away."
+    },
+    {
+      "id": "balanced",
+      "style": "Deflect first, wide range if pushed",
+      "when_to_use": "The recruiter redirects back to you after your initial deflect, or you sense they will not proceed without a number.",
+      "summary": "Start with the redirect above. If they push again, offer a wide base range anchored at your target: 'Based on my research for a Marketing Director role in Chicago, I'm targeting somewhere in the $175K–$215K range for base, though I'm very open to understanding the full picture.' This keeps you above the market median while leaving room to move."
+    },
+    {
+      "id": "aggressive",
+      "style": "Lead with a confident anchored range",
+      "when_to_use": "You have strong leverage, competing offers, or you want to set the ceiling of the conversation immediately.",
+      "summary": "Open with your number before they ask: 'For a Marketing Director role in Chicago at this level, I'm targeting a base in the $190K–$215K range, plus I'd want to understand the bonus and equity structure.' A high anchor shapes every number that follows."
+    }
+  ],
+  "recommended_strategy": "balanced",
+  "sources": [
+    {
+      "name": "Glassdoor salary data, Chicago Marketing Director",
+      "url": "https://www.glassdoor.com/Salaries/chicago-marketing-director-salary-SRCH_IL.0,7_IM167_KO8,26.htm",
+      "note": "Reports an average base of $148,022 with a 25th-to-75th percentile range of $113,064–$196,271 across 919 salary submissions for Marketing Director in Chicago, IL."
+    },
+    {
+      "name": "BuiltIn Chicago, Director of Marketing salary",
+      "url": "https://builtin.com/salaries/us/chicago-il/director-of-marketing",
+      "note": "Reports an average base of $141,522 and average total compensation of $165,268 for a Director of Marketing in Chicago, IL."
+    },
+    {
+      "name": "Salary.com, Marketing Director salary Chicago IL",
+      "url": "https://www.salary.com/research/salary/benchmark/marketing-director-salary/chicago-il",
+      "note": "Reports an average of $201,351 for Marketing Director in Chicago, with a full range of $171,081–$229,204."
+    },
+    {
+      "name": "Indeed, Director of Marketing salary Illinois",
+      "url": "https://www.indeed.com/career/director-of-marketing/salaries/IL",
+      "note": "Reports an average base of $149,023 for Director of Marketing roles specifically in Chicago, IL."
+    }
+  ],
+  "submissionId": "sub_1793847246715_9i984u"
+}

@@ -1,0 +1,52 @@
+{
+  "confidence": "high",
+  "market_range": {
+    "base": {
+      "low": 155000,
+      "target": 175000,
+      "stretch": 200000
+    },
+    "total_comp": {
+      "low": 168000,
+      "target": 216500,
+      "stretch": 274000
+    }
+  },
+  "range_rationale": "Glassdoor reports Denver Senior PM base salaries between $162,818 (25th percentile) and $241,137 (75th percentile), with a median around $196,000. Levels.fyi shows a Denver Senior PM total comp range of $168,000 to $274,085, with a $216,500 median across 44 submissions. With 6-9 years of experience, you sit solidly in the mid-to-upper portion of the band, so the base target is set at $175,000 and the stretch at $200,000, reflecting strong but not peak seniority for the level.",
+  "biggest_risk": "You are already interviewing, which means the salary question could surface at any point in the process, possibly before you have fully committed to a number. The biggest risk right now is that the question catches you off guard and you give an undercooked figure just to have something to say. Decide your number today, before the next conversation, so you are anchoring from a position of research rather than improvising under pressure.",
+  "call_status_note": "You have not had the recruiter call yet, but you are already in the interview process, so it could come at any moment. Lock in your number now, while you have time to think clearly and not in the middle of a conversation.\n\nIf a recruiter or hiring manager asks what you are looking for before you are ready, your first move is to reflect the question back: ask what the team has budgeted for the role. That one move protects your anchor and costs you nothing.",
+  "three_strategies": [
+    {
+      "id": "cautious",
+      "style": "Deflect and redirect",
+      "when_to_use": "Use this when you are early in the process, do not yet know if the company's budget is competitive, or want maximum information before committing to any number.",
+      "summary": "When asked about salary expectations, turn the question around warmly: 'I'd love to understand what the team has budgeted for this role before I give a number.' If they push again, say you are still gathering information and are happy to discuss once you have learned more about the full scope of the role."
+    },
+    {
+      "id": "balanced",
+      "style": "Deflect first, wide range if pushed",
+      "when_to_use": "Use this when the recruiter has already asked once and is clearly expecting an answer, or when you want to stay in the conversation without committing to a single number.",
+      "summary": "Start with the redirect: ask what the budget looks like for the role. If they push a second time, offer a wide range anchored to the market: 'Based on my research for Senior PM roles in Denver, I'm targeting somewhere in the range of $175,000 to $200,000 in base, though total comp matters too and I'm open to discussing the full picture.'"
+    },
+    {
+      "id": "aggressive",
+      "style": "Lead with a confident anchored range",
+      "when_to_use": "Use this when you have competing offers, strong leverage, or know the company pays at the top of the market and want to set a high anchor immediately.",
+      "summary": "Open by naming your range before they ask: 'I've done research on Senior PM compensation in Denver and I'm targeting a base in the $190,000 to $210,000 range, with total comp factored in as well. Does that align with what you have budgeted?' This anchors high and invites them to show their hand."
+    }
+  ],
+  "recommended_strategy": "balanced",
+  "sources": [
+    {
+      "name": "Glassdoor Denver Senior Product Manager Salary",
+      "url": "https://www.glassdoor.com/Salaries/denver-senior-product-manager-salary-SRCH_IL.0,6_IM234_KO7,29.htm",
+      "note": "Reported a Denver Senior PM base salary average of $196,405, with a 25th-to-75th percentile range of $162,818 to $241,137, based on 624 anonymous submissions."
+    },
+    {
+      "name": "Levels.fyi Senior Product Manager Salary in Denver, CO",
+      "url": "https://www.levels.fyi/t/product-manager/levels/senior/locations/denver-usa",
+      "note": "Reported a median total comp of $216,500 for Senior PMs in Denver, with a total comp range of $168,000 to $274,085, based on 44 salary submissions including base, stock, and bonus."
+    }
+  ],
+  "submissionId": "sub_1793845995491_30azjp"
+}

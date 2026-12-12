@@ -1,0 +1,90 @@
+{
+  "offerScore": 42,
+  "scoreInterpretation": "This offer has significant room to improve before you sign, and you have real leverage to do it.",
+  "opportunities": [
+    {
+      "title": "Base Salary: Well Below Market",
+      "explanation": "At $150,000, this offer sits meaningfully below what the market bears for a Senior Software Engineer in Austin. Glassdoor data puts the average base for this role in Austin between $135,000 and $190,000, with a median total comp around $191,000-$193,000. Levels.fyi, which captures data from mid-to-large tech companies, shows a median total compensation of $227,000 for Senior Software Engineers in the greater Austin area, with the 25th percentile sitting at $180,000. BuiltIn pegs the average base at $146,935. Even at the conservative end of these ranges, the current offer is at or below the floor of what the market pays. This is your highest-leverage item and the right place to focus your negotiation.",
+      "estimatedImpact": "+$15,000-$40,000"
+    },
+    {
+      "title": "No Bonus Structure",
+      "explanation": "This offer includes zero bonus, which is a meaningful gap relative to the broader market. Glassdoor data for Austin Senior Software Engineers shows $23,000 to $43,000 in additional pay on top of base for roles that include variable comp. Even a modest performance-based bonus target of 10-15% of base would add significant upside to your total annual compensation. When you get on the call with the recruiter, ask directly whether a bonus structure is available or can be added. If they say no, that creates space to push harder on base salary as a trade.",
+      "estimatedImpact": "+$15,000-$22,500/year"
+    },
+    {
+      "title": "No Equity",
+      "explanation": "A Senior Software Engineer offer at a tech company with no equity component is unusual. Levels.fyi data for Austin shows equity as a standard part of the total compensation package at this level and industry. Even if Acme is earlier-stage or privately held, some form of equity (RSUs, options, or a profit-sharing plan) is worth asking about. If equity is genuinely off the table, that is important information that should push the base salary conversation higher. The absence of this component is a negotiation opening, not a dead end.",
+      "estimatedImpact": "+$10,000-$30,000/year (or meaningful long-term upside depending on company stage)"
+    },
+    {
+      "title": "No Sign-On Bonus",
+      "explanation": "Sign-on bonuses are one of the most flexible levers companies have because they are a one-time cost that does not affect salary band ceilings or recurring payroll. If base salary flexibility turns out to be limited, a sign-on bonus is often the fastest path to improving your year-one total compensation. A reasonable ask for a Senior Software Engineer in this market is $15,000 to $25,000.",
+      "estimatedImpact": "+$15,000-$25,000 (year one)"
+    }
+  ],
+  "strategies": {
+    "conservative": {
+      "name": "Ask for a Modest Base Increase Only",
+      "expectedOutcome": "A base salary increase of $10,000 to $15,000, landing you in the $160,000 to $165,000 range. No other changes to the offer.",
+      "pros": [
+        "Very low risk of pushback or friction with the team you're about to join",
+        "Quick and clean negotiation that closes fast",
+        "Still results in a meaningful improvement over the initial offer"
+      ],
+      "cons": [
+        "Leaves significant money on the table relative to market rates",
+        "Does not address the missing bonus, equity, or sign-on components"
+      ],
+      "riskLevel": "Low"
+    },
+    "balanced": {
+      "name": "Counter on Base, Ask About Bonus and Sign-On",
+      "expectedOutcome": "A base salary increase of $20,000 to $30,000 (landing in the $170,000 to $180,000 range), plus either a performance bonus or a sign-on bonus to bridge the remaining gap to market. Total first-year improvement of $30,000 to $50,000.",
+      "pros": [
+        "Addresses the two most accessible levers: base and one-time or variable comp",
+        "Anchors high enough that the company's counter still lands in your target zone",
+        "Treats the recruiter as an ally rather than an adversary, making it easy for them to bring the ask back to the hiring manager"
+      ],
+      "cons": [
+        "Requires a confident, prepared phone conversation rather than just hitting reply on an email",
+        "May take one additional round of back-and-forth before it closes"
+      ],
+      "riskLevel": "Medium"
+    },
+    "aggressive": {
+      "name": "Counter on Base, Bonus, Equity, and Sign-On All at Once",
+      "expectedOutcome": "If the company has flexibility across all four levers, you could land at $185,000 to $195,000 base, plus bonus and some form of equity or a substantial sign-on. If they push back hard, you have room to give ground strategically and still land well above the initial offer.",
+      "pros": [
+        "Establishes a high anchor that shapes the entire negotiation in your favor",
+        "Signals that you have done your research and know your market value",
+        "Your competing offer gives you real leverage to justify this position"
+      ],
+      "cons": [
+        "Requires a confident and prepared delivery to avoid coming across as unreasonable",
+        "May extend the negotiation timeline if the company needs to get multiple approvals"
+      ],
+      "riskLevel": "High"
+    }
+  },
+  "recommendedNextStep": "Email the recruiter today to thank them for the offer and ask for a time to talk. Something like: \"Thank you so much for the offer. I'm genuinely excited about the role and have had a chance to review everything carefully. I'd love to set up a quick call to talk through a few details. What times work for you this week?\" When you get on that call, lead with enthusiasm for the role, then walk through your counter on base salary, referencing the market data you've reviewed and your competing offer as the basis for your ask. Deliver your counter on the phone, not in an email. It is much harder to say no to someone in a live conversation.",
+  "sources": [
+    {
+      "name": "Levels.fyi Senior Software Engineer salary data, Greater Austin Area",
+      "url": "https://www.levels.fyi/t/software-engineer/levels/senior/locations/greater-austin-area",
+      "note": "Showed a median total compensation of $227,000 for Senior Software Engineers in the greater Austin area, with the 25th percentile at $180,000 and the 75th percentile at $290,000, based on 877 submissions."
+    },
+    {
+      "name": "Glassdoor Senior Software Engineer salary, Austin TX",
+      "url": "https://www.glassdoor.com/Salaries/austin-tx-senior-software-engineer-salary-SRCH_IL.0,9_IM60_KO10,34.htm",
+      "note": "Showed median total pay of $191,000 with a base pay range of $135,000 to $190,000 and additional pay of $23,000 to $43,000 for Senior Software Engineers in Austin."
+    },
+    {
+      "name": "BuiltIn Senior Software Engineer salary, Austin TX",
+      "url": "https://builtin.com/salaries/us/austin-tx/senior-software-engineer",
+      "note": "Showed an average base salary of $146,935 for Senior Software Engineers in Austin, TX, representing the lower bound of market data for this role and location."
+    }
+  ],
+  "internalDataUsed": false,
+  "submissionId": "sub_1793847256529_0nj8xx"
+}

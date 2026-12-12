@@ -1,0 +1,153 @@
+Job Offer Analyzer
+Your Recruiter Screening Call Script
+
+Senior Product Manager · Denver, CO
+
+Built from Alex Immel’s negotiation playbook and tailored to your role, your market and your situation.
+
+Bookmark this page to come back to your script any time.
+
+⤓ Download PDF
+Your Recruiter Screening Call Script
+Senior Product Manager | Denver, CO
+1. A note from Alex Immel, Founder & CEO of Next Level Negotiation
+
+You are already in the interview process, which means the salary question is not a hypothetical. It could come up on the next call. The good news is that the recruiter screening call has not happened yet, so you are still in the best position possible: you get to decide your number before anyone asks. This script is built around your actual market data for a Senior PM role in Denver, and it covers everything from the moment salary comes up. Read through it once to get the lay of the land, then say the lines out loud a few times. That is what makes them sound natural and confident instead of rehearsed when the call is live.
+
+2. Your numbers
+	Base Salary	Total Compensation
+Target role	Senior Product Manager	Senior Product Manager
+Location	Denver, CO	Denver, CO
+Market low	$150,000	$175,000
+Market target	$170,000	$210,000
+Market stretch	$192,000	$265,000
+Reference floor	$150,000	$175,000
+
+Sources: Glassdoor (624 salary submissions, Denver Senior PM), Levels.fyi (44 tech-company submissions, Denver Senior PM), and Indeed (162 data points, Denver Senior PM base average).
+
+The reference floor is the lowest number the market data supports. Where you set your own floor is up to you.
+
+3. Why recruiters ask
+
+The recruiter is asking about compensation to check whether you fit their budget. That is a normal, useful part of their job. The number that gets named first tends to anchor the conversation that follows, so it usually helps to hear their range before you name yours. That is a habit worth building, not a hard rule.
+
+4. How the call usually opens
+
+The recruiter will introduce the role, ask you to walk through your background, and cover logistics like timeline and next steps. Keep that part brief and focused on your fit for the role. Say nothing about compensation, your expectations, or what you currently earn during it. It usually helps to let the recruiter bring pay up naturally. The one exception: if the job posting had no salary range listed, asking for it early is smart and saves everyone time, and the script has a line for that. The script below begins the moment the recruiter asks about salary.
+
+5. The script
+
+Q: “What are your salary expectations?”
+
+Option A: 🗣️ “I’m aiming for the best that you can offer and confident I can deliver on that value but I understand companies have budgets and set pay bands for each role. Would you be able to share that budget so I can let you know if it meets my expectations?”
+
+Option B: 🗣️ “I know each organization is set up differently with their compensation packages between base salary, bonuses, equity. With that being said, can you help me understand what the comp package consists of and the salary range the team has budgeted for the role? This will help me give you a better answer.”
+
+If they push for a number, see “When they insist on a number” below.
+
+The goal is to turn the question around. If their budget is close to your expectations, move forward. If it is not, whether to keep going is your call, and both paths are covered below.
+
+If the job posting had no range, you do not have to wait to be asked. Asking early is smart and saves everyone time.
+
+🗣️ “Before we go too far, could you share the salary range for this role? I want to make sure we’re aligned.”
+
+If the recruiter shares a range, here is how to read it in the moment, using your actual numbers.
+
+If the top of their range is at or above your target of $170,000 base, you are in good shape.
+
+🗣️ “That’s really helpful, thank you. That range works for me and I’m excited to keep moving forward.”
+
+If the top of their range is below $170,000 but still at or above your reference floor of $150,000 base, stay warm and keep the door open.
+
+🗣️ “Thanks for sharing! This is very helpful. My expectations were initially a bit higher than the high end of the range you provided but I can be flexible for the right position. I’m really excited about this opportunity so I’d love to move forward.”
+
+If the top of their range is below your reference floor of $150,000 base, acknowledge it honestly and ask about flexibility.
+
+🗣️ “I really appreciate you sharing that. I want to be straightforward with you: there’s a gap between that range and where I’m targeting. Is there any flexibility for a candidate who checks all the boxes?”
+
+If the answer is no, the choice is yours. You can keep going using “If a lower number works for you” below, or you can close gracefully.
+
+🗣️ “I completely understand. I don’t want to waste anyone’s time if we’re too far apart, so I’ll step back for now. I’ve had a great experience with everyone I’ve met, and I hope our paths cross again.”
+
+If the recruiter shares the range before asking you anything, that is a helpful version of this call. You now know their band without having to name a number first.
+
+🗣️ “Thanks for sharing that upfront, that’s really helpful. I’m aiming for the high end of that band but I’m generally comfortable with the range and excited to learn more about the role.”
+
+That is the whole answer. Stop there and let the conversation move to the role. Naming a number of your own now could anchor you below their top end.
+
+Use that line when the top of their band is at or above your target of $170,000 base. If the top is below $170,000 but at or above $150,000, use the “My expectations were initially a bit higher” line instead. If the top is below $150,000, use the “any flexibility” line instead.
+
+If a range was posted on the job description, use this in place of Option A or Option B.
+
+🗣️ “I saw the range posted on the job description was $[LOW] to $[HIGH]. I’m aiming for the high end of that band but I’m generally comfortable with the range and excited to learn more about the role.”
+
+Fill in $[LOW] and $[HIGH] with the posted figures before the call. This works because it shows you did your homework, puts you at the top of their own published band, and gets you there without naming a number of your own.
+
+The same condition applies here. Use this line only when the top of the posted range is at or above your target of $170,000 base. If the top is below $170,000 but at or above $150,000, use the “My expectations were initially a bit higher” line instead. If the top is below $150,000, use the “any flexibility” line instead.
+
+When they insist on a number
+
+🗣️ “From the initial research I’ve done, it seems like the total compensation can be anywhere from $175,000 to $265,000. I know that’s a big range but I’m not certain what would make sense until I know more about the role after going through the interview process. I’m really just looking for a fair market rate based on my skills, experience, and where I can add value in the organization.”
+
+These are total compensation figures, drawn from the Glassdoor, Levels.fyi, and Indeed data for Senior PMs in Denver. If the recruiter asks whether that is base or total comp, tell them it is total compensation.
+
+Q: “What is your current salary?”
+
+🗣️ “I’m sorry, I consider that personal information and don’t feel comfortable sharing. What I’m really looking for is a role where I can immediately make an impact and be a significant part of a company’s growth.”
+
+Never answer this question unless you already have an offer in hand that is lower than your current pay. If they push, give the wide range above rather than a current-salary figure.
+
+6. If a lower number works for you
+
+That is a legitimate choice, and there is a right way to do it. To keep moving forward without undercutting yourself:
+
+🗣️ “That’s a bit below what I was targeting, but I’m really interested in this role. I’m happy to keep going and talk through the full package.”
+
+When the offer arrives and you decide to say yes:
+
+🗣️ “I’m excited to accept. Could we plan a compensation review at six months, and include that in the offer letter?”
+
+Get the review in writing. Recruiters and managers change, and a verbal promise does not follow you the way a written one does.
+
+7. If money already came up
+
+A number that came up in conversation does not lock you in. Once the offer arrives, the Offer Call and Counter-Offer scripts cover how to reopen the conversation from a much stronger position.
+
+8. Questions to ask before the call ends
+“How is the compensation package structured beyond base? I’d love to understand how bonuses, equity, or other components typically work for this level.”
+“What does the interview process look like from here, and what is the timeline you are working with?”
+“What would success look like for a Senior PM stepping into this role in the first 90 days?”
+9. A final word
+
+You have done the work, you have the numbers, and you know what the market supports for a Senior PM in Denver. Trust that. When you have an offer in writing, come back to run it through the Job Offer Analyzer so you can build your counter on solid ground.
+
+Analyze your offer
+
+And if you would like help preparing before your negotiation calls, you can book a Negotiation Strategy Session with Jenny Foss to prepare together.
+
+book a Negotiation Strategy Session
+
+Good luck out there.
+
+Alex Immel Founder & CEO, Next Level Negotiation
+
+⤓ Download PDF
+
+This script was generated by AI based on NLN's methodology and the details you provided. It's meant as general guidance, not personalized legal, financial, or professional advice, and outcomes aren't guaranteed.
+
+Want Jenny Foss to help you prepare?
+
+Book a Negotiation Strategy Session with Jenny Foss and practice your answers together before the recruiter calls.
+
+Learn About Strategy Sessions
+
+Meet Jenny Foss →
+
+How did your negotiation go? I read every reply. Email me at alex@nextlevelnegotiation.com and tell me how it went, or share feedback on your script.
+
+Trouble with your script or payment? Reach out at alex@nextlevelnegotiation.com
+
+Built by Next Level Negotiation in partnership with JobJenny.com.
+
+Who’s behind this?
+Privacy Policy

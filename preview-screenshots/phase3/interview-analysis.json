@@ -1,0 +1,57 @@
+{
+  "confidence": "high",
+  "market_range": {
+    "base": {
+      "low": 150000,
+      "target": 170000,
+      "stretch": 192000
+    },
+    "total_comp": {
+      "low": 175000,
+      "target": 210000,
+      "stretch": 265000
+    }
+  },
+  "range_rationale": "Glassdoor puts the Senior PM Denver total-pay band at $162,818 (25th percentile) to $241,137 (75th percentile) with a $196,405 median across 624 data points, while Levels.fyi reports a $216,500 median total comp on a $168K-$274K range from 44 tech-company submissions. At 6-9 years you sit in the upper half of the Senior band, so the base target is set above the Indeed average of $156,086 and the total-comp target is pulled toward the Levels.fyi median rather than the lower Glassdoor midpoint.",
+  "biggest_risk": "You are already interviewing, which means the salary question could surface at any moment, and without a number decided in advance you are likely to anchor low just to fill the silence. For a 6-9 year Senior PM in Denver the gap between an unprepared answer and a well-researched one can easily be $20K or more in base alone.",
+  "call_status_note": "The recruiter call hasn't happened yet, so you are in the best possible position: you still set the terms. Decide your number before the phone rings. An improvised answer almost always lands below what the market supports, and walking it back later is harder than getting it right the first time.",
+  "three_strategies": [
+    {
+      "id": "cautious",
+      "style": "Deflect and redirect",
+      "when_to_use": "Early in the process or when you want to let the company show its hand first.",
+      "summary": "When asked what you are looking for, say something like: 'I'd love to understand what the team has budgeted for this role first so we can see if we're aligned.' This keeps you entirely out of the anchor position and costs you nothing."
+    },
+    {
+      "id": "balanced",
+      "style": "Deflect first, wide range if pushed",
+      "when_to_use": "When the recruiter presses after the initial deflection and you need to give something.",
+      "summary": "Try the redirect first. If they push back, offer a wide range anchored at the top of your band: 'Based on my research for a Senior PM in Denver, I'm targeting somewhere in the $170K to $192K base range, though I'm happy to look at the full package.' This keeps your floor out of the conversation while giving them a workable number."
+    },
+    {
+      "id": "aggressive",
+      "style": "Lead with a confident anchored range",
+      "when_to_use": "When you have competing offers, strong leverage, or simply want to set a high anchor from the start.",
+      "summary": "Open with your number directly: 'My research puts Senior PMs with my background in Denver in the $175K to $195K base range, and that's where I'm targeting.' This signals confidence and sets a high floor before any negotiation begins."
+    }
+  ],
+  "recommended_strategy": "balanced",
+  "sources": [
+    {
+      "name": "Glassdoor Senior Product Manager salary data, Denver, CO",
+      "url": "https://www.glassdoor.com/Salaries/denver-senior-product-manager-salary-SRCH_IL.0,6_IM234_KO7,29.htm",
+      "note": "Reported a $196,405 median total pay and a 25th-to-75th percentile band of $162,818 to $241,137 for Senior PMs in Denver, CO, based on 624 salary submissions."
+    },
+    {
+      "name": "Levels.fyi Senior Product Manager salary data, Denver, CO",
+      "url": "https://www.levels.fyi/t/product-manager/levels/senior/locations/denver-usa",
+      "note": "Reported a $216,500 median total compensation and a range of $168,000 to $274,085 for Senior PMs in Denver, based on 44 submissions, with a high-end stretch above $314K."
+    },
+    {
+      "name": "Indeed Senior Product Manager salary data, Denver, CO",
+      "url": "https://www.indeed.com/career/senior-product-manager/salaries/Denver--CO",
+      "note": "Reported a $156,086 average base salary plus approximately $15,000 cash bonus for Senior PMs in Denver, CO, based on 162 salary data points."
+    }
+  ],
+  "submissionId": "sub_1793847252858_kutqqa"
+}
