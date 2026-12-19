@@ -132,6 +132,14 @@ export function activate(ent, now = Date.now()) {
   };
 }
 
+// For someone already signed in when they were added as a client (an admin
+// adding themselves, say): being signed in is proof enough, so their access
+// starts the first time they use the site, without a second sign-in.
+export async function activateSignedIn(redis, ent, now = Date.now()) {
+  if (accessStatus(ent, now) !== "invited") return ent;
+  return saveEntitlement(redis, activate(ent, now));
+}
+
 // ---------- Partner admins ----------
 
 const emailList = (value) =>

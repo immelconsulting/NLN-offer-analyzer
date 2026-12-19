@@ -177,7 +177,7 @@ everywhere, and nothing may make a session free.** Sharing (e.g. a spouse's offe
 - **Data:** `nln:ent:<email>` (partner, package, name, addedBy, addedAt, activatedAt, expiresAt, revokedAt/By,
   removedAt/By, reminderSentAt); `nln:partner:<slug>:clients` (set); `nln:acct:scripts:<email>` (analysis
   ids, newest first); `nln:acct:cap:<email>:<UTC day>`. Emails are always trimmed + lowercased.
-  Status (`accessStatus()`): invited / active / expired / revoked / removed.
+  Status (`accessStatus()`): invited / active / expired / revoked / removed. Someone added while already signed in (e.g. an admin adding themselves) starts on their next request (`activateSignedIn()` in `me` and the script path), with no second sign-in.
 - **Unlock is server-only.** `/api/generate-script` `{ account: true, submissionId }` reads the cookie and the
   stored entitlement; nothing from the browser counts. New script needs `active` and room under the daily
   cap (`ACCOUNT_DAILY_SCRIPT_CAP`, default 10; over it → "come back tomorrow" + one email to Alex per

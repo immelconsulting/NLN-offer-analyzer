@@ -23,6 +23,7 @@ vi.mock("../api/_lib/store.js", () => ({
   getRedis: () => ({
     rpush: async (_k, v) => h.events.push(JSON.parse(v)),
     lrange: async (k) => h.lists.get(k) || [],
+    sadd: async () => 1,
     lrem: async (k, _n, v) => h.lists.set(k, (h.lists.get(k) || []).filter((x) => x !== v)),
     lpush: async (k, v) => h.lists.set(k, [v, ...(h.lists.get(k) || [])]),
     expire: async () => {},
@@ -508,7 +509,6 @@ describe("Toolkit scripts (signed-in partner clients)", async () => {
 
   it.each([
     ["without access", null],
-    ["never activated", { activatedAt: undefined, expiresAt: undefined }],
     ["expired", { expiresAt: new Date(Date.now() - 1000).toISOString() }],
     ["revoked", { revokedAt: new Date().toISOString() }],
   ])("refuses a new script %s", async (_label, extra) => {
@@ -518,6 +518,15 @@ describe("Toolkit scripts (signed-in partner clients)", async () => {
     const r = await call({ account: true, submissionId: "sub_a" });
     expect(r.status).toBe(403);
     expect(h.modelCalls).toBe(0);
+  });
+
+  it("a client added while already signed in starts their access on first use", async () => {
+    grant("pat@example.com", { activatedAt: undefined, expiresAt: undefined });
+    signInAs("pat@example.com");
+    analysis("sub_a");
+    const r = await call({ account: true, submissionId: "sub_a" });
+    expect(r.body.status).toBe("ready");
+    expect(JSON.parse(h.db.get("nln:ent:pat@example.com")).activatedAt).toBeTruthy();
   });
 
   it("still reopens scripts made before access ended", async () => {

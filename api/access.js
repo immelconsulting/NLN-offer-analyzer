@@ -14,6 +14,7 @@ import {
   listPartnerClients,
   accessStatus,
   activate,
+  activateSignedIn,
   isPartnerAdmin,
   superAdmins,
   listAccountScriptIds,
@@ -127,7 +128,7 @@ async function signIn(req, res, redis) {
 async function me(req, res, redis) {
   const email = signedInEmail(req);
   if (!email) return res.status(200).json({ signedIn: false });
-  const ent = await getEntitlement(redis, email);
+  const ent = await activateSignedIn(redis, await getEntitlement(redis, email));
   const status = accessStatus(ent);
   const partner = ent && status !== "removed" ? getPartner(ent.partner) : null;
   return res.status(200).json({

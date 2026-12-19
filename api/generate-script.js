@@ -18,6 +18,7 @@ import {
 import {
   signedInEmail,
   getEntitlement,
+  activateSignedIn,
   canGetFreeScript,
   accessStatus,
   listAccountScriptIds,
@@ -98,7 +99,7 @@ async function accountScript(req, res, redis, apiKey, { submissionId, waited, re
   const running = await readRunningJob(redis, jobId);
   if (running) return res.status(200).json(generating(running));
 
-  const ent = await getEntitlement(redis, email);
+  const ent = await activateSignedIn(redis, await getEntitlement(redis, email));
   if (!canGetFreeScript(ent)) {
     return res.status(403).json({
       error: "Your Toolkit access doesn't include new scripts right now. You can still get this one for $47.",

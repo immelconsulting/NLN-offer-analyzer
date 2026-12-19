@@ -203,6 +203,24 @@ describe("sign-in links", () => {
   });
 });
 
+describe("added while already signed in", () => {
+  it("starts their access on their next visit, without a new sign-in", async () => {
+    await addClient("alisa@jobjenny.com");
+    const before = await account.getEntitlement(fakeRedis, "alisa@jobjenny.com");
+    expect(account.accessStatus(before)).toBe("invited");
+    const r = await call("me", { method: "GET", email: "alisa@jobjenny.com" });
+    expect(r.body.status).toBe("active");
+    expect(r.body.expiresAt).toBeTruthy();
+  });
+
+  it("never restarts revoked access", async () => {
+    await addClient();
+    await call("partner-revoke", { email: "alisa@jobjenny.com", body: { partner: "jobjenny", email: "client@example.com" } });
+    const r = await call("me", { method: "GET", email: "client@example.com" });
+    expect(r.body.status).toBe("revoked");
+  });
+});
+
 describe("partner admin", () => {
   it("is limited to the allowlist (and Alex)", async () => {
     expect((await call("partner-clients", { method: "GET", query: { partner: "jobjenny" } })).status).toBe(401);
