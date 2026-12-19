@@ -66,6 +66,10 @@ describe("partnership and JobJenny.com", () => {
     expect(read("src/components/SiteFooter.jsx")).toContain("Built by Next Level Negotiation in partnership with JobJenny.com.");
     expect(read("src/components/LandingPage.jsx")).not.toContain("Built by Next Level Negotiation");
   });
+  it("lets JobJenny.com Toolkit clients find sign-in from every page", () => {
+    expect(read("src/components/SiteFooter.jsx")).toContain('to="/jobjenny"');
+    expect(read("src/components/SiteHeader.jsx")).toContain('to="/account"');
+  });
   it("introduces Jenny on the session page", () => {
     expect(read("src/components/SessionProofPage.jsx")).toContain("Jenny Foss, career coach and founder of JobJenny.com.");
   });
