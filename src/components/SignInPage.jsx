@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import SiteHeader from "./SiteHeader.jsx";
 import { postAccess, rememberSignedIn } from "../lib/account.js";
 
@@ -8,7 +8,9 @@ import { postAccess, rememberSignedIn } from "../lib/account.js";
 // signed in on its own would be used up before the person ever clicked it.
 export default function SignInPage() {
   const [params] = useSearchParams();
-  const token = params.get("token");
+  const { hash } = useLocation();
+  // Links carry the token after "#"; older ones used "?token=".
+  const token = new URLSearchParams(hash.replace(/^#/, "")).get("token") || params.get("token");
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

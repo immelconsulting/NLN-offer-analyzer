@@ -83,7 +83,7 @@ function call(action, { method = "POST", body, email, query = {}, headers = {} }
   });
 }
 
-const tokenFrom = (link) => new URL(link).searchParams.get("token");
+const tokenFrom = (link) => new URLSearchParams(new URL(link).hash.slice(1)).get("token");
 
 beforeEach(() => {
   h.db.clear();
@@ -199,7 +199,7 @@ describe("sign-in links", () => {
       body: { email: "client@example.com", partner: "jobjenny" },
       headers: { host: "nln-git-branch.vercel.app" },
     });
-    expect(h.emails.find((e) => e.kind === "signin").link).toMatch(/^https:\/\/nln-git-branch\.vercel\.app\/signin\?token=/);
+    expect(h.emails.find((e) => e.kind === "signin").link).toMatch(/^https:\/\/nln-git-branch\.vercel\.app\/signin#token=/);
   });
 });
 

@@ -102,7 +102,9 @@ async function requestLink(req, res, redis) {
   if (!next) return res.status(200).json({ ok: false, notAllowed: true });
 
   const token = await createSignInToken(redis, email, { next });
-  await sendSignInEmail({ to: email, link: `${siteOrigin(req)}/signin?token=${encodeURIComponent(token)}` });
+  // The token rides after "#", which browsers keep through redirects (the
+  // Vercel login on previews was dropping "?token=") and never send to a server.
+  await sendSignInEmail({ to: email, link: `${siteOrigin(req)}/signin#token=${encodeURIComponent(token)}` });
   return res.status(200).json({ ok: true });
 }
 
