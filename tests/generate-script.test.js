@@ -14,12 +14,17 @@ const h = vi.hoisted(() => ({
   failModel: 0,
   alerts: [],
   modelText: null,
+  lists: new Map(),
+  cookie: null,
 }));
 
 vi.mock("../api/_lib/store.js", () => ({
   eventDay: () => "2026-10-21",
   getRedis: () => ({
     rpush: async (_k, v) => h.events.push(JSON.parse(v)),
+    lrange: async (k) => h.lists.get(k) || [],
+    lrem: async (k, _n, v) => h.lists.set(k, (h.lists.get(k) || []).filter((x) => x !== v)),
+    lpush: async (k, v) => h.lists.set(k, [v, ...(h.lists.get(k) || [])]),
     expire: async () => {},
     hset: async () => {},
     del: async (k) => h.db.delete(k),
@@ -37,7 +42,10 @@ vi.mock("../api/_lib/store.js", () => ({
   }),
   getSubmission: async (_r, id) => h.records[id] || null,
   updateSubmission: async () => {},
-  attachEmail: async (_r, id) => h.records[id] || null,
+  attachEmail: async (_r, id, email) => {
+    if (h.records[id] && !h.records[id].email) h.records[id].email = email;
+    return h.records[id] || null;
+  },
 }));
 vi.mock("../api/_lib/payment.js", () => ({ verifyPayment: async () => h.payment, promoCodeUsed: async () => h.promo }));
 vi.mock("../api/_lib/email.js", () => ({
@@ -46,6 +54,7 @@ vi.mock("../api/_lib/email.js", () => ({
     h.emails.push(a);
   },
   sendEmail: async (a) => h.alerts.push(a),
+  sendAlexNote: async (a) => h.alerts.push(a),
 }));
 vi.mock("@vercel/functions", () => ({ waitUntil: (p) => h.background.push(p) }));
 vi.mock("@anthropic-ai/sdk", () => ({
@@ -72,7 +81,7 @@ const { default: handler } = await import("../api/generate-script.js");
 const ask = (body) =>
   new Promise((resolve) =>
     handler(
-      { method: "POST", body },
+      { method: "POST", body, headers: h.cookie ? { cookie: h.cookie } : {} },
       { setHeader() {}, status(c) { this.c = c; return this; }, json(b) { resolve({ status: this.c, body: b }); } }
     )
   );
@@ -104,6 +113,8 @@ beforeEach(() => {
   h.failModel = 0;
   h.alerts.length = 0;
   h.modelText = null;
+  h.lists.clear();
+  h.cookie = null;
 });
 
 describe("one payment = one script", () => {
@@ -434,5 +445,128 @@ describe("what each salary-question answer tells the script", () => {
     await call(applyBody({ salaryStage: "no_call" }));
     expect(h.lastMessage).not.toContain("When the recruiter already told you");
     expect(h.lastMessage).not.toContain("When the question has not come up");
+  });
+});
+
+// ---------- Partner access (JobJenny's Negotiation Toolkit) ----------
+
+describe("Toolkit scripts (signed-in partner clients)", async () => {
+  process.env.SESSION_SECRET = "test-secret";
+  const account = await import("../api/_lib/account.js");
+  const DAY = account.DAY_MS;
+  const signInAs = (email) => {
+    h.cookie = `${account.ACCOUNT_COOKIE}=${account.createAccountSession(email, "test-secret")}`;
+  };
+  const grant = (email, extra = {}) =>
+    h.db.set(
+      `nln:ent:${email}`,
+      JSON.stringify({
+        email,
+        partner: "jobjenny",
+        package: "el_presidente",
+        addedAt: new Date(Date.now() - 10 * DAY).toISOString(),
+        activatedAt: new Date(Date.now() - 5 * DAY).toISOString(),
+        expiresAt: new Date(Date.now() + 100 * DAY).toISOString(),
+        ...extra,
+      })
+    );
+  const analysis = (id, email = "") => {
+    h.records[id] = { id, email, flow: "offer", form: offerForm, analysis: {} };
+  };
+
+  it("writes, saves, emails and lists the script with active access, with no payment", async () => {
+    grant("pat@example.com");
+    signInAs("pat@example.com");
+    analysis("sub_a");
+    const r = await call({ account: true, submissionId: "sub_a" });
+    expect(r.status).toBe(200);
+    expect(r.body.status).toBe("ready");
+    expect(r.body.emailedTo).toBe("pat@example.com");
+    expect(h.emails[0].scriptUrl).toBe("https://www.jobofferanalyzer.com/script?analysis=sub_a");
+    expect(h.lists.get("nln:acct:scripts:pat@example.com")).toEqual(["sub_a"]);
+    // Not a sale.
+    expect(h.events.map((e) => e.e)).toEqual(["partner_script"]);
+  });
+
+  it("one analysis, one script: a reload makes no new model call", async () => {
+    grant("pat@example.com");
+    signInAs("pat@example.com");
+    analysis("sub_a");
+    await call({ account: true, submissionId: "sub_a" });
+    const calls = h.modelCalls;
+    const again = await call({ account: true, submissionId: "sub_a" });
+    expect(again.body.script).toBeTruthy();
+    expect(h.modelCalls).toBe(calls);
+  });
+
+  it("needs a sign-in; anything the browser sends is not enough", async () => {
+    analysis("sub_a");
+    const r = await call({ account: true, submissionId: "sub_a", email: "pat@example.com", entitled: true });
+    expect(r.status).toBe(401);
+    expect(h.modelCalls).toBe(0);
+  });
+
+  it.each([
+    ["without access", null],
+    ["never activated", { activatedAt: undefined, expiresAt: undefined }],
+    ["expired", { expiresAt: new Date(Date.now() - 1000).toISOString() }],
+    ["revoked", { revokedAt: new Date().toISOString() }],
+  ])("refuses a new script %s", async (_label, extra) => {
+    if (extra) grant("pat@example.com", extra);
+    signInAs("pat@example.com");
+    analysis("sub_a");
+    const r = await call({ account: true, submissionId: "sub_a" });
+    expect(r.status).toBe(403);
+    expect(h.modelCalls).toBe(0);
+  });
+
+  it("still reopens scripts made before access ended", async () => {
+    grant("pat@example.com");
+    signInAs("pat@example.com");
+    analysis("sub_a");
+    await call({ account: true, submissionId: "sub_a" });
+    grant("pat@example.com", { expiresAt: new Date(Date.now() - 1000).toISOString() });
+    const r = await call({ account: true, submissionId: "sub_a" });
+    expect(r.body.script).toBeTruthy();
+  });
+
+  it("reopens an earlier $47 script on the same email", async () => {
+    signInAs("pat@example.com");
+    h.records.sub_paid = { id: "sub_paid", email: "pat@example.com", flow: "offer", form: offerForm, analysis: {}, script: "# Paid" };
+    const r = await call({ account: true, submissionId: "sub_paid" });
+    expect(r.body.script).toBe("# Paid");
+  });
+
+  it("won't use someone else's analysis", async () => {
+    grant("pat@example.com");
+    signInAs("pat@example.com");
+    analysis("sub_b", "someone@else.com");
+    const r = await call({ account: true, submissionId: "sub_b" });
+    expect(r.status).toBe(403);
+  });
+
+  it("stops at the daily cap and tells Alex once", async () => {
+    grant("pat@example.com");
+    signInAs("pat@example.com");
+    const cap = account.dailyScriptCap();
+    for (let i = 0; i < cap; i += 1) {
+      analysis(`sub_${i}`);
+      await call({ account: true, submissionId: `sub_${i}` });
+    }
+    analysis("sub_over");
+    const over = await call({ account: true, submissionId: "sub_over" });
+    expect(over.status).toBe(429);
+    expect(over.body.capReached).toBe(true);
+    analysis("sub_over2");
+    await call({ account: true, submissionId: "sub_over2" });
+    expect(h.alerts.filter((a) => /daily script limit/.test(a.subject))).toHaveLength(1);
+  });
+
+  it("leaves the paid path alone: no sign-in, no payment, no script", async () => {
+    h.payment = { paid: false, status: 402, error: "This payment hasn't been completed." };
+    grant("pat@example.com");
+    signInAs("pat@example.com");
+    const r = await call({ sessionId: "cs_unpaid", form: offerForm, analysis: {} });
+    expect(r.status).toBe(402);
   });
 });

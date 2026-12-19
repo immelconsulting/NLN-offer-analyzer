@@ -4,7 +4,8 @@ import { getSubmission, updateSubmission, attachEmail } from "./store.js";
 import { sendEmail, sendScriptEmail } from "./email.js";
 import { promoCodeUsed } from "./payment.js";
 import { cleanForCustomers, ONE_LINE_CASE_HEADER } from "./text.js";
-import { isVisitorId, recordPurchaseOnce } from "./events.js";
+import { isVisitorId, recordPurchaseOnce, recordEvent } from "./events.js";
+import { addAccountScript } from "./account.js";
 import { buildScriptMessage, loadSystemPrompt, SCREENING_FLOWS } from "./scriptMessages.js";
 import { CONTACT_EMAIL, STRATEGY_SESSION_URL } from "../../src/lib/config.js";
 
@@ -47,10 +48,23 @@ const previewKey = (id) => `nln:preview:v4:${id}`;
 const previewLockKey = (id) => `nln:preview-lock:${id}`;
 
 export const isTestJobId = (id) => id.startsWith("test-");
+// A Toolkit script (JobJenny partner access): keyed by its analysis, not a payment.
+export const isAccountJobId = (id) => id.startsWith("acct-");
+export const accountJobId = (submissionId) => `acct-${submissionId}`;
+
+// Where a script can be reopened: paid ones by their checkout, Toolkit ones by
+// their analysis (signed in as the owner).
+export function scriptLink(id) {
+  return isAccountJobId(id)
+    ? `${SITE_URL}/script?analysis=${encodeURIComponent(id.slice(5))}`
+    : `${SITE_URL}/script?session_id=${encodeURIComponent(id)}`;
+}
 const isScreening = (flow) => SCREENING_FLOWS.includes(flow);
 
 export const FAILED_MESSAGE =
   "Your payment is safe, and we've been alerted. We're having trouble writing your script right now, and we'll email it to you as soon as it's ready. You can also try again here.";
+export const ACCOUNT_FAILED_MESSAGE =
+  "We've been alerted. We're having trouble writing your script right now, and we'll email it to you as soon as it's ready. You can also try again here.";
 
 // Same titles the script page shows, used for the emailed copy.
 const SCRIPT_TITLES = {
@@ -250,10 +264,10 @@ async function writeFullScript(redis, { apiKey, flow, form, analysis }, opening)
   return opening ? joinScript(opening, text) : text;
 }
 
-async function alertAlex(redis, id, { session, analysis, flow }, problem) {
+async function alertAlex(redis, id, { session, analysis, flow, account }, problem) {
   // Once per payment, however many runs fail.
   if (!(await redis.set(alertKey(id), 1, { nx: true, ex: 60 * 60 * 24 * 30 }))) return;
-  const buyer = session?.customer_details?.email || "unknown";
+  const buyer = account?.email || session?.customer_details?.email || "unknown";
   await sendEmail({
     from: process.env.SCRIPT_EMAIL_FROM || "Next Level Negotiation <scripts@nextlevelnegotiation.com>",
     to: [CONTACT_EMAIL],
@@ -264,7 +278,8 @@ async function alertAlex(redis, id, { session, analysis, flow }, problem) {
       `Buyer: ${buyer}`,
       `Flow: ${flow}`,
       `Analysis: ${analysis?.submissionId || "none"}`,
-      `Script link for the buyer: ${SITE_URL}/script?session_id=${encodeURIComponent(id)}`,
+      isAccountJobId(id) ? "Type: Toolkit script (partner access, no payment)" : "Type: paid script",
+      `Script link for the customer: ${scriptLink(id)}`,
       "",
       "The site keeps retrying while the buyer has that page open. If they have no script within the hour, opening that link yourself retries it too.",
     ].join("\n"),
@@ -279,7 +294,7 @@ async function sendWithRetry(redis, id, context, saved) {
         to,
         title: SCRIPT_TITLES[context.flow],
         script: saved.script,
-        scriptUrl: `${SITE_URL}/script?session_id=${encodeURIComponent(id)}`,
+        scriptUrl: scriptLink(id),
       });
       return;
     } catch (err) {
@@ -294,9 +309,9 @@ async function sendWithRetry(redis, id, context, saved) {
 
 // Saves the script, then does everything a first-time delivery involves.
 async function saveAndDeliver(redis, id, context, script) {
-  const { session, analysis, flow, form, vid } = context;
+  const { session, analysis, flow, form, vid, account } = context;
   const test = isTestJobId(id);
-  const buyerEmail = test ? null : session?.customer_details?.email;
+  const buyerEmail = test ? null : account?.email || session?.customer_details?.email;
   const saved = {
     script,
     flow,
@@ -312,6 +327,21 @@ async function saveAndDeliver(redis, id, context, script) {
   });
   if (!first) return (await readSavedScript(redis, id)) || saved;
   if (test) return saved;
+
+  if (account) {
+    // A Toolkit script: on their account, not a sale, so revenue numbers stay true.
+    try {
+      await addAccountScript(redis, account.email, analysis.submissionId);
+      await recordEvent(redis, { e: "partner_script", email: account.email, flow, vid: isVisitorId(vid) ? vid : undefined });
+    } catch (err) {
+      console.error("Recording the Toolkit script failed:", err);
+    }
+    await sendWithRetry(redis, id, context, saved);
+    await updateSubmission(redis, analysis.submissionId, { script, scriptGeneratedAt: new Date().toISOString() }).catch((err) =>
+      console.error("Failed to attach script to submission:", err)
+    );
+    return saved;
+  }
 
   try {
     // The dashboard's "Bought a script" step. Tied to the email they used in
@@ -362,7 +392,7 @@ async function runJob(redis, id, context, opening) {
         redis,
         id,
         context,
-        `A buyer paid, and writing their script failed twice: ${lastError?.message || "unknown error"}.`
+        `${isAccountJobId(id) ? "A Toolkit client asked for a script" : "A buyer paid"}, and writing their script failed twice: ${lastError?.message || "unknown error"}.`
       );
     }
   } catch (err) {

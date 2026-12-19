@@ -83,3 +83,72 @@ ${body}
     text: `Here's a copy of ${inSentence}.\n\nReopen it any time, on any device: ${scriptUrl}\n\n${script}\n\n${DISCLAIMER}`,
   });
 }
+
+// ---------- Partner access (JobJenny's Negotiation Toolkit) ----------
+
+const ACCESS_FROM = () =>
+  process.env.ACCESS_EMAIL_FROM || "Next Level Negotiation <access@nextlevelnegotiation.com>";
+
+const button = (href, label) =>
+  `<a href="${href}" style="display:inline-block;background:#16163F;color:#FFFFFF;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:6px">${escapeHtml(label)}</a>`;
+
+function accessHtml(paragraphs, cta) {
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#334155;max-width:560px">
+${paragraphs.map((p) => `<p style="margin:0 0 14px">${p}</p>`).join("\n")}
+${cta ? `<p style="margin:20px 0">${button(cta.href, cta.label)}</p>` : ""}
+<p style="font-size:13px;color:#64748B;margin-top:24px">Questions? Just reply to this email.</p>
+</div>`;
+}
+
+export async function sendInviteEmail({ to, name, partnerName, productName, landingUrl }) {
+  const hi = name ? `Hi ${escapeHtml(name.split(" ")[0])},` : "Hi,";
+  const p = [
+    hi,
+    `Your ${escapeHtml(productName)} from ${escapeHtml(partnerName)} is ready. It gives you unlimited word-for-word negotiation scripts in the Job Offer Analyzer for 6 months: for the recruiter screening call, the offer call, and your counter-offer.`,
+    "Your 6 months start the first time you sign in, so there's no rush. Sign in with this email address; there's no password to remember.",
+  ];
+  await sendEmail({
+    from: ACCESS_FROM(),
+    to: [to],
+    replyTo: CONTACT_EMAIL,
+    subject: `Your ${productName} is ready`,
+    html: accessHtml(p, { href: landingUrl, label: `Open my ${productName}` }),
+    text: `${hi.replace(/&[^;]+;/g, "")}\n\nYour ${productName} from ${partnerName} is ready: unlimited negotiation scripts in the Job Offer Analyzer for 6 months, starting the first time you sign in.\n\nSign in with this email address (no password): ${landingUrl}`,
+  });
+}
+
+export async function sendSignInEmail({ to, link }) {
+  const p = [
+    "Here's your sign-in link for the Job Offer Analyzer. It works once and expires in 15 minutes.",
+    "If you didn't ask for this, you can ignore this email.",
+  ];
+  await sendEmail({
+    from: ACCESS_FROM(),
+    to: [to],
+    subject: "Your sign-in link",
+    html: accessHtml(p, { href: link, label: "Sign in" }),
+    text: `Your sign-in link for the Job Offer Analyzer (works once, expires in 15 minutes):\n${link}\n\nIf you didn't ask for this, ignore this email.`,
+  });
+}
+
+export async function sendAccessEndingEmail({ to, name, productName, endDate, accountUrl }) {
+  const hi = name ? `Hi ${escapeHtml(name.split(" ")[0])},` : "Hi,";
+  const p = [
+    hi,
+    `A quick heads-up: your ${escapeHtml(productName)} includes unlimited scripts until ${escapeHtml(endDate)}. If a recruiter call or an offer is coming up, now is a good time to run it through the analyzer.`,
+    "Every script you've made stays in your account after that, and you can open and download them any time.",
+  ];
+  await sendEmail({
+    from: ACCESS_FROM(),
+    to: [to],
+    replyTo: CONTACT_EMAIL,
+    subject: `Your ${productName} scripts end on ${endDate}`,
+    html: accessHtml(p, { href: accountUrl, label: "Go to my account" }),
+    text: `Your ${productName} includes unlimited scripts until ${endDate}. Your scripts stay in your account after that: ${accountUrl}`,
+  });
+}
+
+// Plain-text notes to Alex (a client added, the daily cap reached).
+export async function sendAlexNote({ subject, text }) {
+  await sendEmail({ from: ACCESS_FROM(), to: [CONTACT_EMAIL], subject, text });
+}

@@ -15,6 +15,10 @@ import PrivacyPolicy from "./components/PrivacyPolicy.jsx";
 import AdminPage from "./components/AdminPage.jsx";
 import ResultsLinkPage from "./components/ResultsLinkPage.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
+import PartnerLanding from "./components/PartnerLanding.jsx";
+import SignInPage from "./components/SignInPage.jsx";
+import AccountPage from "./components/AccountPage.jsx";
+import PartnerAdminPage from "./components/PartnerAdminPage.jsx";
 
 export default function App() {
   return (
@@ -52,6 +56,15 @@ export default function App() {
       <Route path="/script" element={<ScriptPage />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/admin" element={<AdminPage />} />
+
+      {/* Partner access (src/lib/partners.js): a partner's clients land on
+          /<slug> (e.g. /jobjenny), sign in by emailed link, and keep their
+          scripts on /account. /:partnerSlug ranks below every fixed path, and
+          an unknown slug shows the normal home page. */}
+      <Route path="/signin" element={<SignInPage />} />
+      <Route path="/account" element={<AccountPage />} />
+      <Route path="/partner/:partnerSlug" element={<PartnerAdminPage />} />
+      <Route path="/:partnerSlug" element={<PartnerLanding />} />
     </Routes>
     <SiteFooter />
     </>

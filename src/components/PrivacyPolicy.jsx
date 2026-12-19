@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import SiteHeader from "./SiteHeader.jsx";
 import { CONTACT_EMAIL } from "../lib/config.js";
 
-const EFFECTIVE_DATE = "November 1, 2026";
+const EFFECTIVE_DATE = "December 19, 2026";
 
 function SectionHeading({ children }) {
   return (
@@ -64,6 +64,22 @@ export default function PrivacyPolicy() {
               which we retain along with your submission
             </li>
           </ul>
+
+          <SectionHeading>Accounts and sign-in</SectionHeading>
+          <p className="text-slate-700">
+            If a partner such as JobJenny.com includes our scripts in a package
+            you bought from them, they give us your name and email address and
+            the package you bought, so we can invite you and turn on your
+            access. You sign in with a one-time link we email you; there is no
+            password. Signing in places a cookie in your browser that keeps
+            you signed in for up to 30 days, and is used only for that. We keep
+            a record of your access (when you were added, first signed in, and
+            when your access ends) and the scripts you make, so you can reopen
+            them from your account. We share with that partner your name,
+            email, access dates and how many scripts you have made, so they can
+            manage your package; we don't share your offer details or scripts
+            with them through your account.
+          </p>
 
           <SectionHeading>How we use your information</SectionHeading>
           <ul className="list-disc pl-6 space-y-2 text-slate-700">

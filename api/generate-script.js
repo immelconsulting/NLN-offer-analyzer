@@ -1,4 +1,4 @@
-import { getRedis, getSubmission } from "./_lib/store.js";
+import { getRedis, getSubmission, attachEmail, eventDay } from "./_lib/store.js";
 import { verifyPayment } from "./_lib/payment.js";
 import { PRE_OFFER_FLOWS } from "./_lib/scriptMessages.js";
 import {
@@ -11,8 +11,21 @@ import {
   canRunAgain,
   allowRetry,
   isTestJobId,
+  accountJobId,
   FAILED_MESSAGE,
+  ACCOUNT_FAILED_MESSAGE,
 } from "./_lib/scriptJob.js";
+import {
+  signedInEmail,
+  getEntitlement,
+  canGetFreeScript,
+  accessStatus,
+  listAccountScriptIds,
+  takeDailyScript,
+  firstCapAlertToday,
+  dailyScriptCap,
+} from "./_lib/account.js";
+import { sendAlexNote } from "./_lib/email.js";
 
 export { applyFloors, recruiterRangeCheck, wideRangeAnswer } from "./_lib/scriptMessages.js";
 
@@ -50,6 +63,87 @@ function ready(saved, { waited }) {
   };
 }
 
+// { account: true, submissionId }: a signed-in partner client (JobJenny's
+// Negotiation Toolkit). Everything is decided here on the server, from the
+// signed cookie and their stored access, never from what the browser says.
+// Reopening a script they already have needs only the sign-in, forever; a new
+// one needs active access and room under the daily cap. One analysis, one
+// script: it's kept under nln:script:acct-<analysis id>.
+async function accountScript(req, res, redis, apiKey, { submissionId, waited, retry, vid }) {
+  const email = signedInEmail(req);
+  if (!email) return res.status(401).json({ error: "Please sign in to see this script.", signIn: true });
+  if (!redis) return res.status(503).json({ error: "We couldn't reach your account right now. Please try again shortly." });
+  if (typeof submissionId !== "string" || !submissionId) return res.status(400).json({ error: "Missing analysis." });
+
+  const record = await getSubmission(redis, submissionId);
+  if (!record) return res.status(404).json({ error: "We couldn't find that analysis." });
+  const onAccount = (await listAccountScriptIds(redis, email)).includes(submissionId);
+  if (record.email && record.email !== email && !onAccount) {
+    return res.status(403).json({ error: "This script belongs to a different account." });
+  }
+
+  const jobId = accountJobId(submissionId);
+  const saved = await readSavedScript(redis, jobId);
+  if (saved) return res.status(200).json(ready(saved, { waited }));
+  // A $47 script bought earlier for this same analysis.
+  if (record.script && record.email === email) {
+    return res.status(200).json({
+      status: "ready",
+      script: record.script,
+      flow: record.flow || "offer",
+      subtitle: subtitleFor(record.flow || "offer", record.form || {}),
+      reopened: true,
+    });
+  }
+  const running = await readRunningJob(redis, jobId);
+  if (running) return res.status(200).json(generating(running));
+
+  const ent = await getEntitlement(redis, email);
+  if (!canGetFreeScript(ent)) {
+    return res.status(403).json({
+      error: "Your Toolkit access doesn't include new scripts right now. You can still get this one for $47.",
+      access: accessStatus(ent),
+    });
+  }
+  if (!record.form || !record.analysis) return res.status(404).json({ error: "We couldn't find that analysis." });
+
+  const flow = PRE_OFFER_FLOWS.includes(record.flow) ? record.flow : "offer";
+  if (retry) await allowRetry(redis, jobId);
+  if (!(await canRunAgain(redis, jobId))) {
+    return res.status(200).json({ status: "failed", error: ACCOUNT_FAILED_MESSAGE, flow, subtitle: subtitleFor(flow, record.form) });
+  }
+
+  const day = eventDay();
+  const { allowed } = await takeDailyScript(redis, email, day);
+  if (!allowed) {
+    if (await firstCapAlertToday(redis, email, day)) {
+      await sendAlexNote({
+        subject: "A Toolkit client hit the daily script limit",
+        text: `${email} has asked for more than ${dailyScriptCap()} Toolkit scripts today (UTC). New ones are paused for them until tomorrow.`,
+      }).catch((err) => console.error("Cap alert failed:", err.message));
+    }
+    return res.status(429).json({
+      error: `You've made ${dailyScriptCap()} scripts today, which is the daily limit. Please come back tomorrow for more.`,
+      capReached: true,
+    });
+  }
+
+  // Claims an analysis that had no email, so it shows on their account.
+  if (!record.email) await attachEmail(redis, submissionId, email).catch(() => null);
+
+  const context = {
+    apiKey,
+    flow,
+    form: record.form,
+    analysis: { ...record.analysis, submissionId },
+    session: null,
+    vid,
+    account: { email },
+  };
+  const job = await startScriptJob(redis, jobId, context);
+  return res.status(200).json(generating(job || (await readRunningJob(redis, jobId)) || { flow, subtitle: subtitleFor(flow, record.form) }));
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -62,7 +156,7 @@ export default async function handler(req, res) {
   }
 
   const redis = getRedis();
-  const { sessionId, vid, waited, retry, preview: wantsPreview, submissionId } = req.body || {};
+  const { sessionId, vid, waited, retry, preview: wantsPreview, submissionId, account } = req.body || {};
   let { form, analysis, flow: rawFlow } = req.body || {};
 
   if (wantsPreview) {
@@ -72,6 +166,15 @@ export default async function handler(req, res) {
       // The offer page just carries on without a preview.
       console.error("Script preview failed:", err);
       return res.status(200).json({ status: "none" });
+    }
+  }
+
+  if (account) {
+    try {
+      return await accountScript(req, res, redis, apiKey, { submissionId, waited, retry, vid });
+    } catch (err) {
+      console.error("Toolkit script failed:", err.message);
+      return res.status(502).json({ error: "We couldn't get your script right now. Please try again." });
     }
   }
 

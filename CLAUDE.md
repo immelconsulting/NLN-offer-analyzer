@@ -150,6 +150,55 @@ anywhere in the funnel; every "talk to a human" CTA leads to a paid tier.
    is ever stored, so attachments are .txt (keeping original files would need Vercel Blob;
    deferred). No match → the alert says so. Disclosed in the privacy policy's JobJenny line.
 
+## Partner access: JobJenny's Negotiation Toolkit (added Dec 19, 2026)
+
+JobJenny sells a "Negotiation Toolkit" (built into El Presidente, $99 add-on on other packages, split
+50/50: $49.50 to NLN per client). Its clients get **unlimited scripts for 6 months (183 days) from their
+first sign-in**, never from purchase. They pay JobJenny, never us. **Scripts only: sessions stay paid
+everywhere, and nothing may make a session free.** Sharing (e.g. a spouse's offer) is deliberately not policed.
+
+- **Config, not code:** `src/lib/partners.js` (slug, display name `JobJenny.com`, logo slot, accessDays,
+  valueCents/nlnShareCents, packages `el_presidente` / `toolkit_addon`, admin allowlist env var, report
+  time zone `America/Los_Angeles`). Another partner = a new row + its allowlist variable.
+- **Routes:** `/:partnerSlug` (`PartnerLanding.jsx`; an unknown slug shows the home page), `/signin?token=`
+  (`SignInPage.jsx`: signs in only on a button press, because email scanners "open" links and would burn a
+  one-time link), `/account` (`AccountPage.jsx`), `/partner/:partnerSlug` (`PartnerAdminPage.jsx`), and
+  `/script?analysis=<id>` (ScriptPage's account mode). Direct visits work via the existing catch-all rewrite.
+- **One function, `api/access.js`, `?action=`** (the 12th and last Hobby-plan slot): request-link, sign-in,
+  me, sign-out, my-scripts, partner-clients / -add / -resend / -revoke / -remove / -report (CSV with
+  `&format=csv`), and `reminders` (Vercel cron, daily 16:00 UTC, `Authorization: Bearer $CRON_SECRET`;
+  emails clients once, 14 days before access ends). Logic lives in `api/_lib/account.js`.
+- **Sign-in:** emailed one-time link, 32 random bytes, stored only as a SHA-256 hash (`nln:signin:<hash>`,
+  15 min, GETDEL so single use). Rate limits 5/hour per email, 20/hour per IP (`nln:rl:signin-*`). Only
+  partner clients (and partner admins) get a link; anyone else sees "this page is for JobJenny.com
+  clients" plus a link to the free analyzer. Session: `nln_account` cookie, HMAC-signed with
+  `SESSION_SECRET`, HttpOnly, Secure, SameSite=Lax, 30 days. Links in emails use the requesting host when
+  it is jobofferanalyzer.com or *.vercel.app, so previews send preview links.
+- **Data:** `nln:ent:<email>` (partner, package, name, addedBy, addedAt, activatedAt, expiresAt, revokedAt/By,
+  removedAt/By, reminderSentAt); `nln:partner:<slug>:clients` (set); `nln:acct:scripts:<email>` (analysis
+  ids, newest first); `nln:acct:cap:<email>:<UTC day>`. Emails are always trimmed + lowercased.
+  Status (`accessStatus()`): invited / active / expired / revoked / removed.
+- **Unlock is server-only.** `/api/generate-script` `{ account: true, submissionId }` reads the cookie and the
+  stored entitlement; nothing from the browser counts. New script needs `active` and room under the daily
+  cap (`ACCOUNT_DAILY_SCRIPT_CAP`, default 10; over it → "come back tomorrow" + one email to Alex per
+  account per day). Reopening needs only the sign-in, forever (expired and revoked keep their scripts).
+  It refuses an analysis saved under a different email, and claims an email-less one. **One analysis, one
+  script:** saved at `nln:script:acct-<analysis id>` through the normal job (`scriptJob.js`,
+  `isAccountJobId`), emailed with a `/script?analysis=` link, recorded as a `partner_script` event, never as
+  a purchase. The paid `sessionId` path is unchanged. `/script?analysis=` also reopens an earlier $47 script
+  on the same email; `/account` lists both kinds.
+- **Results pages:** `ScriptOffer.jsx` asks `/api/access?action=me` only if this browser has signed in
+  before (`localStorage["nln:hasAccount"]`), so the public site makes no extra call. Active → "Get my
+  script" (no preview, no checkout) + the usual session CTA. Expired → the normal $47 offer plus a note.
+- **Partner admin:** allowlist `PARTNER_ADMINS_JOBJENNY` (comma-separated); `PARTNER_SUPER_ADMINS`
+  (default `CONTACT_EMAIL`) sees every partner. Add (sends invite, emails Alex), Resend, Revoke (confirm;
+  keeps counting), **Remove, added by mistake** (only before first sign-in; drops out of the report).
+- **Monthly report = what JobJenny owes:** clients by the calendar month they were **added**, in Pacific
+  time, by package; revoked count, removed don't. `monthlyReport()` / `reportCsv()` are pure and tested.
+- Emails (`api/_lib/email.js`, from `ACCESS_EMAIL_FROM`, default `access@nextlevelnegotiation.com`): invite,
+  sign-in link, 14-day reminder, notes to Alex. Covered in the privacy policy's "Accounts and sign-in".
+- Out of scope (phase 2): selling unlimited scripts on the public site, outplacement, session pricing.
+
 ## Pre-offer flow: Applying + Interviewing (added Sept 20, 2026)
 
 Two of the three dead-end stages, now one real flow. Same shape as the offer path
@@ -449,8 +498,9 @@ identifying details into another user's analysis — aggregates only.
   point), and the `FREE_TEST_MODE` flag.
 - `api/analyze.js`, `api/analyze-apply.js`, `api/analyze-offer-soon.js`,
   `api/generate-script.js`, `api/verify-payment.js`, `api/results.js`, `api/leads.js`,
-  `api/admin.js`, `api/login.js`, `api/event.js`, `api/stripe-webhook.js` — **11 Vercel
-  functions; the Hobby plan caps at 12**, so only one slot remains before the plan matters. Shared helpers live in `api/_lib/` (underscore = not deployed as functions):
+  `api/admin.js`, `api/login.js`, `api/event.js`, `api/stripe-webhook.js`, `api/access.js` — **12 Vercel
+  functions, the Hobby plan's cap.** No slot remains: a new endpoint must fold into an existing
+  function (as `api/access.js` does with `?action=`) or the plan must go to Pro. Shared helpers live in `api/_lib/` (underscore = not deployed as functions):
   `store.js` (Upstash), `comparables.js`, `extract.js`, `email.js` (Resend), `analysis.js` (the shared web-search
   loop), `auth.js` (admin sessions), and `payment.js` (one Stripe checkout verifier, used by
   both the script and the session booking gate).
@@ -510,6 +560,9 @@ covers the real risk (cost). Backstop: a monthly spend limit on the Anthropic ac
 code also accepts `UPSTASH_*` names), `STRIPE_SECRET_KEY`, `LEADS_EXPORT_TOKEN`,
 `ALLOW_TEST_BYPASS` (temporary, see below), `RESEND_API_KEY` + optional `SESSION_ALERT_TO` /
 `SESSION_ALERT_FROM` (session purchase alerts) / `SCRIPT_EMAIL_FROM` (buyer script emails).
+Partner access: `SESSION_SECRET` (signs the account cookie; sign-in is off without it),
+`PARTNER_ADMINS_JOBJENNY`, `CRON_SECRET` (the reminder job), optional `PARTNER_SUPER_ADMINS`,
+`ACCOUNT_DAILY_SCRIPT_CAP`, `ACCESS_EMAIL_FROM`.
 
 ## Testing without paying
 

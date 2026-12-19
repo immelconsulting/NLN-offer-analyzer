@@ -26,5 +26,11 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/access?action=reminders",
+      "schedule": "0 16 * * *"
+    }
   ]
 }

@@ -152,6 +152,8 @@ function DownloadPdfButton({ script, title, subtitle }) {
 export default function ScriptPage() {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
+  // A Toolkit script (partner access): opened by its analysis, signed in.
+  const analysisId = sessionId ? null : searchParams.get("analysis");
 
   const data = useMemo(() => {
     try {
@@ -174,6 +176,7 @@ export default function ScriptPage() {
   const [attempt, setAttempt] = useState(0);
   const [preview, setPreview] = useState(""); // the opening they already saw
   const [slow, setSlow] = useState(false);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
 
   // A script reopened from another device knows its flow only from the server.
   const shownFlow = isKnownFlow(saved?.flow) ? saved.flow : flow;
@@ -190,7 +193,7 @@ export default function ScriptPage() {
       : "");
 
   useEffect(() => {
-    if (!sessionId) return undefined;
+    if (!sessionId && !analysisId) return undefined;
     let cancelled = false;
     let timer;
     let waited = false;
@@ -208,7 +211,13 @@ export default function ScriptPage() {
         const res = await fetch("/api/generate-script", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+          body: JSON.stringify(analysisId ? {
+            account: true,
+            submissionId: analysisId,
+            vid: getVisitorId(),
+            waited,
+            retry: attempt > 0 && !waited,
+          } : {
             sessionId,
             flow,
             form: data?.form,
@@ -220,6 +229,11 @@ export default function ScriptPage() {
         });
         const body = await res.json().catch(() => ({}));
         if (cancelled) return;
+        if (res.status === 401 && analysisId) {
+          setNeedsSignIn(true);
+          setLoading(false);
+          return;
+        }
         if (res.status === 404) {
           setNotFound(true);
           setLoading(false);
@@ -273,7 +287,7 @@ export default function ScriptPage() {
       clearTimeout(slowTimer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [sessionId, data, attempt, flow]);
+  }, [sessionId, analysisId, data, attempt, flow]);
 
   useEffect(() => {
     if (script) loadPdfMake().catch(() => {});
@@ -296,15 +310,32 @@ export default function ScriptPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-8 space-y-8">
-        {(!sessionId || notFound) && (
+        {needsSignIn && (
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 text-center">
+            <p className="text-lg font-medium text-navy-900 mb-2">Sign in to see this script.</p>
+            <p className="text-slate-600 max-w-md mx-auto mb-6">
+              Your scripts are saved to your account. Sign in with the email you use for your Negotiation Toolkit.
+            </p>
+            <Link
+              to="/jobjenny"
+              className="inline-block bg-navy-900 hover:bg-navy-600 text-white rounded-md px-5 py-2.5 font-medium transition"
+            >
+              Sign in
+            </Link>
+          </div>
+        )}
+
+        {((!sessionId && !analysisId) || notFound) && (
           <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 text-center">
             <p className="text-lg font-medium text-navy-900 mb-2">
               We couldn't find your offer details.
             </p>
             <p className="text-slate-600 max-w-md mx-auto mb-6">
-              {!sessionId
+              {!sessionId && !analysisId
                 ? "This page needs to be reached through the payment confirmation link."
-                : "Your script is written in the same browser you used to analyze your offer. Open this link there, or contact us and we'll make it right."}
+                : analysisId
+                  ? "We couldn't find that analysis. Open your scripts from your account, or contact us and we'll make it right."
+                  : "Your script is written in the same browser you used to analyze your offer. Open this link there, or contact us and we'll make it right."}
             </p>
             <Link
               to="/"
@@ -372,7 +403,9 @@ export default function ScriptPage() {
               <p className="text-sm text-slate-600">
                 {saved?.emailedTo
                   ? `A copy is on its way to ${saved.emailedTo}.`
-                  : "Bookmark this page to come back to your script any time."}
+                  : analysisId
+                    ? "This script is saved to your account."
+                    : "Bookmark this page to come back to your script any time."}
               </p>
               <DownloadPdfButton script={script} title={copy.title} subtitle={subtitle} />
             </div>

@@ -39,7 +39,7 @@ export const CLIENT_EVENTS = [
 
 // Written only by the server, where the fact is verified (a real lead, a
 // real payment), never accepted from the browser.
-export const SERVER_EVENTS = ["lead_captured", "script_purchased", "session_purchased"];
+export const SERVER_EVENTS = ["lead_captured", "script_purchased", "session_purchased", "partner_script"];
 
 // Landing-page stage labels → flow ids.
 const STAGE_FLOWS = {

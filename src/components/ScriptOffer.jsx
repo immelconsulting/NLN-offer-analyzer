@@ -7,6 +7,7 @@ import { NextStepChoice } from "./RangeBlocks.jsx";
 import { track } from "../lib/track.js";
 import { startScriptCheckout } from "../lib/checkoutUrl.js";
 import { STRIPE_PAYMENT_LINK_URL } from "../lib/config.js";
+import { useAccount, formatDate } from "../lib/account.js";
 
 // The bottom of every results page: the start of their script, a way to unlock
 // it, and a way to book a session instead. A buy button and a session button
@@ -57,7 +58,84 @@ function DetailsPopup({ flow, form, onCheckout, onClose }) {
   );
 }
 
-export default function ScriptOffer({ flow, encoded, form, submissionId, scriptBlurb }) {
+// A signed-in partner client with active access (JobJenny's Negotiation
+// Toolkit): no preview and no checkout, just their script. The server makes
+// the real decision when the script page asks for it.
+function ToolkitScript({ account, submissionId }) {
+  const navigate = useNavigate();
+  return (
+    <section className="print:hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center">
+      <p className="text-sm font-semibold uppercase tracking-wide text-navy-600">
+        Included in your {account.partner?.productName || "Negotiation Toolkit"}
+      </p>
+      <h2 className="text-2xl font-serif font-semibold text-navy-900 mt-2">Now, let’s get to your script</h2>
+      <p className="text-slate-700 mt-2 max-w-md mx-auto">
+        Word for word, written around your numbers. It’s saved to your account and emailed to you.
+      </p>
+      <button
+        type="button"
+        onClick={() => {
+          track("script_cta_clicked", { toolkit: true });
+          navigate(`/script?analysis=${encodeURIComponent(submissionId)}`);
+        }}
+        className="mt-6 w-full sm:w-auto sm:min-w-80 bg-navy-900 hover:bg-navy-600 text-white font-semibold rounded-md px-6 py-4 transition shadow-sm"
+      >
+        Get my script
+      </button>
+      <p className="text-sm text-slate-500 mt-3">Unlimited scripts until {formatDate(account.expiresAt)}</p>
+    </section>
+  );
+}
+
+function SessionCta({ onBook }) {
+  return (
+    <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center print:hidden">
+      <p className="font-serif font-semibold text-navy-900 text-xl">
+        Want Jenny Foss to help you prepare?
+      </p>
+      <button
+        type="button"
+        onClick={onBook}
+        className="mt-4 w-full sm:w-auto sm:min-w-80 rounded-lg border-2 border-navy-900 text-navy-900 hover:bg-navy-50 px-6 py-4 transition"
+      >
+        <span className="block font-semibold">Book a Strategy Session</span>
+        <span className="block text-sm text-slate-600 mt-1">
+          Prepare with Jenny Foss before your negotiation calls
+        </span>
+      </button>
+      <p className="text-sm text-slate-500 mt-4">
+        Who's Jenny Foss?{" "}
+        <MeetJennyLink className="text-navy-600 hover:text-navy-900" />
+      </p>
+    </div>
+  );
+}
+
+export default function ScriptOffer(props) {
+  const { loaded, account } = useAccount();
+  if (!loaded) return null;
+  if (account.status === "active" && props.submissionId) {
+    return <ToolkitOffer account={account} submissionId={props.submissionId} />;
+  }
+  return <PaidScriptOffer {...props} toolkitEnded={account.status === "expired" ? account : null} />;
+}
+
+function ToolkitOffer({ account, submissionId }) {
+  const navigate = useNavigate();
+  return (
+    <>
+      <ToolkitScript account={account} submissionId={submissionId} />
+      <SessionCta
+        onBook={() => {
+          track("session_cta_clicked");
+          navigate("/session");
+        }}
+      />
+    </>
+  );
+}
+
+function PaidScriptOffer({ flow, encoded, form, submissionId, scriptBlurb, toolkitEnded }) {
   const navigate = useNavigate();
   const preview = useScriptPreview(submissionId);
   const [showDetails, setShowDetails] = useState(false);
@@ -76,28 +154,17 @@ export default function ScriptOffer({ flow, encoded, form, submissionId, scriptB
 
   return (
     <>
+      {toolkitEnded && (
+        <p className="rounded-md bg-navy-100 text-navy-900 text-sm px-4 py-3 print:hidden">
+          Your {toolkitEnded.partner?.productName || "Negotiation Toolkit"} access to new scripts ended on{" "}
+          {formatDate(toolkitEnded.expiresAt)}. Your earlier scripts are still in{" "}
+          <a href="/account" className="font-medium underline">your account</a>.
+        </p>
+      )}
       <ScriptPreview state={preview} onUnlock={checkout} onDetails={openDetails} />
 
       {preview.status === "ready" ? (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center print:hidden">
-          <p className="font-serif font-semibold text-navy-900 text-xl">
-            Want Jenny Foss to help you prepare?
-          </p>
-          <button
-            type="button"
-            onClick={bookSession}
-            className="mt-4 w-full sm:w-auto sm:min-w-80 rounded-lg border-2 border-navy-900 text-navy-900 hover:bg-navy-50 px-6 py-4 transition"
-          >
-            <span className="block font-semibold">Book a Strategy Session</span>
-            <span className="block text-sm text-slate-600 mt-1">
-              Prepare with Jenny Foss before your negotiation calls
-            </span>
-          </button>
-          <p className="text-sm text-slate-500 mt-4">
-            Who's Jenny Foss?{" "}
-            <MeetJennyLink className="text-navy-600 hover:text-navy-900" />
-          </p>
-        </div>
+        <SessionCta onBook={bookSession} />
       ) : (
         <NextStepChoice
           scriptBlurb={scriptBlurb}

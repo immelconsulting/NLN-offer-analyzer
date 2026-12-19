@@ -91,7 +91,11 @@ describe("JobJenny is always JobJenny.com (Alisa, Nov 2026)", () => {
       .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/(^|[^:])\/\/.*$/gm, "$1")
-      .replace(/https?:\/\/\S+/g, "");
+      .replace(/https?:\/\/\S+/g, "")
+      // The all-lowercase partner slug is a web address (/jobjenny) or a code
+      // key, never copy; capitalized forms are still checked.
+      .replace(/\bjobjenny\b/g, "")
+      .replace(/\bPARTNER_ADMINS_\w+/g, ""); // a Vercel setting's name
   const files = [
     ...fs.readdirSync(new URL("../src/components/", import.meta.url)).map((f) => `src/components/${f}`),
     ...fs.readdirSync(new URL("../src/lib/", import.meta.url)).map((f) => `src/lib/${f}`),
