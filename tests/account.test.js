@@ -247,6 +247,15 @@ describe("partner admin", () => {
     expect(list.body.clients.map((c) => c.email)).toEqual(["b@example.com"]);
     expect(list.body.report[0].clients).toBe(1);
   });
+
+  it("Alex can remove a client who already signed in (e.g. his own test)", async () => {
+    await addClient("t@example.com");
+    const ent = await account.getEntitlement(fakeRedis, "t@example.com");
+    await account.saveEntitlement(fakeRedis, account.activate(ent));
+    const r = await call("partner-remove", { email: "alex@nextlevelnegotiation.com", body: { partner: "jobjenny", email: "t@example.com" } });
+    expect(r.status).toBe(200);
+    expect(account.accessStatus(await account.getEntitlement(fakeRedis, "t@example.com"))).toBe("removed");
+  });
 });
 
 describe("monthly report", () => {

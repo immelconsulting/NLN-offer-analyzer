@@ -78,7 +78,7 @@ function AddClient({ partner, onAdded }) {
   );
 }
 
-function ClientRow({ client, partner, onChanged }) {
+function ClientRow({ client, partner, onChanged, superAdmin }) {
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
 
@@ -99,7 +99,7 @@ function ClientRow({ client, partner, onChanged }) {
 
   const canResend = client.status !== "revoked";
   const canRevoke = client.status !== "revoked";
-  const canRemove = !client.activatedAt;
+  const canRemove = !client.activatedAt || superAdmin;
   return (
     <tr className="border-t border-slate-200 align-top">
       <td className="py-3 pr-3 font-medium text-navy-900">{client.name}</td>
@@ -299,7 +299,7 @@ export default function PartnerAdminPage() {
                     </thead>
                     <tbody>
                       {data.clients.map((c) => (
-                        <ClientRow key={c.email} client={c} partner={partner} onChanged={load} />
+                        <ClientRow key={c.email} client={c} partner={partner} onChanged={load} superAdmin={account.superAdmin} />
                       ))}
                     </tbody>
                   </table>

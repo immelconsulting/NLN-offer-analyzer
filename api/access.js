@@ -15,6 +15,7 @@ import {
   accessStatus,
   activate,
   isPartnerAdmin,
+  superAdmins,
   listAccountScriptIds,
   underSignInLimit,
   monthlyReport,
@@ -136,6 +137,7 @@ async function me(req, res, redis) {
     activatedAt: ent?.activatedAt || null,
     expiresAt: ent?.expiresAt || null,
     adminOf: Object.keys(PARTNERS).filter((slug) => isPartnerAdmin(email, slug)),
+    superAdmin: superAdmins().includes(email),
   });
 }
 
@@ -270,12 +272,14 @@ async function partnerRevoke(req, res, redis, partner, adminEmail) {
   return res.status(200).json({ ok: true });
 }
 
-// For someone added by mistake. Only before they've ever signed in, and it
-// takes them out of the monthly count. The record is kept, marked, as a log.
+// For someone added by mistake. Partner admins can only do it before the
+// client's first sign-in; Alex (a super-admin, the other side of the split)
+// can do it any time, e.g. to clear his own test client. It takes them out of
+// the monthly count. The record is kept, marked, as a log.
 async function partnerRemove(req, res, redis, partner, adminEmail) {
   const ent = await findClient(res, redis, partner, req.body?.email);
   if (!ent) return;
-  if (ent.activatedAt) {
+  if (ent.activatedAt && !superAdmins().includes(adminEmail)) {
     return res.status(400).json({ error: "This client has already signed in, so they can be revoked but not removed." });
   }
   await saveEntitlement(redis, { ...ent, removedAt: new Date().toISOString(), removedBy: adminEmail });

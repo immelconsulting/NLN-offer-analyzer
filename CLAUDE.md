@@ -192,7 +192,7 @@ everywhere, and nothing may make a session free.** Sharing (e.g. a spouse's offe
   script" (no preview, no checkout) + the usual session CTA. Expired → the normal $47 offer plus a note.
 - **Partner admin:** allowlist `PARTNER_ADMINS_JOBJENNY` (comma-separated); `PARTNER_SUPER_ADMINS`
   (default `CONTACT_EMAIL`) sees every partner. Add (sends invite, emails Alex), Resend, Revoke (confirm;
-  keeps counting), **Remove, added by mistake** (only before first sign-in; drops out of the report).
+  keeps counting), **Remove, added by mistake** (partner admins: only before first sign-in; super-admins: any time, for test clients; drops out of the report). **Previews share the live Upstash database**, so test clients added there are real records: remove them after testing.
 - **Monthly report = what JobJenny owes:** clients by the calendar month they were **added**, in Pacific
   time, by package; revoked count, removed don't. `monthlyReport()` / `reportCsv()` are pure and tested.
 - Emails (`api/_lib/email.js`, from `ACCESS_EMAIL_FROM`, default `access@nextlevelnegotiation.com`): invite,
